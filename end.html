@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Course List (Drag to Rearrange)</h3>
+
+<ul id="list">
+  <li draggable="true">C Programming</li>
+  <li draggable="true">Data Structures</li>
+  <li draggable="true">DBMS</li>
+  <li draggable="true">OS</li>
+  <li draggable="true">Computer Networks</li>
+</ul>
+
+<p id="result"></p>
+
+<script>
+let drag = null;
+let list = document.getElementById("list");
+
+list.addEventListener("dragstart", e => drag = e.target);
+list.addEventListener("dragover", e => e.preventDefault());
+list.addEventListener("drop", e => {
+    if(e.target.tagName === "LI"){
+        list.insertBefore(drag, e.target);
+        showOrder();
+    }
+});
+
+function showOrder(){
+    let items = document.querySelectorAll("li");
+    let order = [];
+    items.forEach(i => order.push(i.innerText));
+    document.getElementById("result").innerText = "New Order: " + order.join(", ");
+}
+</script>
+
+</body>
+</html>
